@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sekolah Inklusi Indonesia</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--pink:#ec4899;
+--pink-light:#fdf2f8;
+
+--blue:#3b82f6;
+--blue-light:#eff6ff;
+
+--dark:#1e293b;
+--gray:#64748b;
+--white:#ffffff;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#fff;
+color:var(--dark);
+overflow-x:hidden;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+background:rgba(255,255,255,.95);
+backdrop-filter:blur(10px);
+z-index:1000;
+box-shadow:0 3px 15px rgba(0,0,0,.05);
+}
+
+.nav-wrapper{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 0;
+}
+
+.logo{
+font-size:1.5rem;
+font-weight:700;
+background:linear-gradient(90deg,var(--pink),var(--blue));
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.menu{
+display:flex;
+gap:30px;
+}
+
+.menu a{
+text-decoration:none;
+font-weight:500;
+color:var(--dark);
+}
+
+.menu a:hover{
+color:var(--pink);
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:0 10%;
+
+background:
+linear-gradient(
+135deg,
+#ec4899 0%,
+#f472b6 30%,
+#60a5fa 70%,
+#2563eb 100%
+);
+
+color:white;
+position:relative;
+overflow:hidden;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+width:700px;
+height:700px;
+background:rgba(255,255,255,.12);
+border-radius:50%;
+top:-250px;
+right:-150px;
+}
+
+.hero::after{
+content:"";
+position:absolute;
+width:500px;
+height:500px;
+background:rgba(255,255,255,.08);
+border-radius:50%;
+bottom:-200px;
+left:-150px;
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+max-width:900px;
+}
+
+.hero h1{
+font-size:4.5rem;
+font-weight:800;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:1.2rem;
+line-height:1.8;
+}
+
+.btn{
+display:inline-block;
+margin-top:30px;
+padding:15px 40px;
+background:white;
+color:var(--pink);
+font-weight:700;
+text-decoration:none;
+border-radius:50px;
+transition:.3s;
+}
+
+.btn:hover{
+transform:translateY(-5px);
+}
+
+/* SECTION */
+
+section{
+padding:100px 0;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:60px;
+}
+
+.section-title h2{
+font-size:2.8rem;
+background:linear-gradient(90deg,var(--pink),var(--blue));
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+margin-bottom:15px;
+}
+
+.section-title p{
+color:var(--gray);
+}
+
+/* GRID */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.card{
+background:white;
+border-radius:24px;
+padding:30px;
+box-shadow:0 15px 35px rgba(59,130,246,.12);
+border-top:6px solid var(--pink);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 20px 40px rgba(236,72,153,.18);
+}
+
+.card h3{
+color:var(--blue);
+margin-bottom:15px;
+}
+
+/* STATS */
+
+.stats{
+background:
+linear-gradient(
+90deg,
+var(--pink),
+var(--blue)
+);
+color:white;
+}
+
+.stats-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:30px;
+text-align:center;
+}
+
+.stats h3{
+font-size:3rem;
+}
+
+/* TIMELINE */
+
+.timeline{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:20px;
+}
+
+.step{
+background:white;
+padding:25px;
+width:180px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+text-align:center;
+}
+
+.number{
+width:50px;
+height:50px;
+border-radius:50%;
+background:linear-gradient(90deg,var(--pink),var(--blue));
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+font-weight:700;
+margin:auto;
+margin-bottom:15px;
+}
+
+/* SARPRAS */
+
+.facility{
+background:linear-gradient(135deg,#fdf2f8,#eff6ff);
+padding:25px;
+border-radius:20px;
+}
+
+.facility h3{
+margin-bottom:15px;
+color:var(--blue);
+}
+
+/* TESTIMONI */
+
+.testimonial{
+background:linear-gradient(135deg,#fdf2f8,#eff6ff);
+padding:50px;
+border-radius:25px;
+text-align:center;
+}
+
+.testimonial p{
+font-size:1.15rem;
+font-style:italic;
+line-height:1.8;
+}
+
+/* CONTACT */
+
+.contact{
+background:#1e293b;
+color:white;
+text-align:center;
+}
+
+.contact-box{
+max-width:700px;
+margin:auto;
+}
+
+footer{
+background:#0f172a;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:2.7rem;
+}
+
+.hero p{
+font-size:1rem;
+}
+
+.menu{
+display:none;
+}
+
+section{
+padding:70px 0;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="container nav-wrapper">
+
+<div class="logo">
+SEKOLAH INKLUSI
+</div>
+
+<div class="menu">
+<a href="#tentang">Tentang</a>
+<a href="#manajemen">Manajemen</a>
+<a href="#layanan">Layanan</a>
+<a href="#sarpras">Sarpras</a>
+<a href="#kontak">Kontak</a>
+</div>
+
+</div>
+</nav>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>Pendidikan Untuk Semua</h1>
+
+<p>
+Mewujudkan pendidikan yang ramah, setara, dan berkualitas
+bagi seluruh peserta didik termasuk Anak Berkebutuhan Khusus (ABK).
+</p>
+
+<a href="#tentang" class="btn">
+Pelajari Lebih Lanjut
+</a>
+
+</div>
+
+</section>
+
+<section id="tentang">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Tentang Sekolah Inklusi</h2>
+<p>Pendidikan tanpa diskriminasi dan menghargai keberagaman.</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>Kesetaraan</h3>
+<p>Setiap peserta didik memiliki hak yang sama untuk memperoleh pendidikan.</p>
+</div>
+
+<div class="card">
+<h3>Keberagaman</h3>
+<p>Menghargai setiap karakteristik dan kebutuhan peserta didik.</p>
+</div>
+
+<div class="card">
+<h3>Aksesibilitas</h3>
+<p>Lingkungan sekolah yang mudah diakses oleh seluruh peserta didik.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="stats">
+
+<div class="container">
+
+<div class="stats-grid">
+
+<div>
+<h3>100%</h3>
+<p>Akses Pendidikan</p>
+</div>
+
+<div>
+<h3>4</h3>
+<p>Jenis Layanan ABK</p>
+</div>
+
+<div>
+<h3>24+</h3>
+<p>Program Inklusi</p>
+</div>
+
+<div>
+<h3>∞</h3>
+<p>Peluang Berkembang</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="manajemen">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Manajemen Pendidikan Inklusi</h2>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>Planning</h3>
+<p>Menentukan tujuan pendidikan dan strategi pencapaiannya.</p>
+</div>
+
+<div class="card">
+<h3>Organizing</h3>
+<p>Menyusun organisasi dan pembagian tugas.</p>
+</div>
+
+<div class="card">
+<h3>Leading</h3>
+<p>Mengarahkan dan memotivasi seluruh warga sekolah.</p>
+</div>
+
+<div class="card">
+<h3>Controlling</h3>
+<p>Monitoring dan evaluasi program pendidikan.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="layanan">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Manajemen Layanan Khusus</h2>
+<p>Proses layanan peserta didik berkebutuhan khusus.</p>
+</div>
+
+<div class="timeline">
+
+<div class="step">
+<div class="number">1</div>
+Psikologis
+</div>
+
+<div class="step">
+<div class="number">2</div>
+Fisik
+</div>
+
+<div class="step">
+<div class="number">3</div>
+Akademik
+</div>
+
+<div class="step">
+<div class="number">4</div>
+Profil ABK
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="sarpras">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Sarana dan Prasarana</h2>
+</div>
+
+<div class="grid">
+
+<div class="facility">
+<h3>Tunanetra</h3>
+<ul>
+<li>Kartu Snellen</li>
+<li>Tes Ishihara</li>
+<li>Papan Braille</li>
+<li>Abacus</li>
+<li>Tongkat Tunanetra</li>
+<li>Mesin Ketik Braille</li>
+</ul>
+</div>
+
+<div class="facility">
+<h3>Tunarungu</h3>
+<ul>
+<li>Audiometer</li>
+<li>Ruang Kedap Suara</li>
+<li>Hearing Aid</li>
+<li>Spatel</li>
+</ul>
+</div>
+
+<div class="facility">
+<h3>Tunagrahita</h3>
+<ul>
+<li>Tes WISC</li>
+<li>Tes Binet</li>
+<li>Papan Alfabet</li>
+<li>Kartu Huruf</li>
+</ul>
+</div>
+
+<div class="facility">
+<h3>Tunadaksa</h3>
+<ul>
+<li>Finger Goniometer</li>
+<li>Cock-Up Resting Splint</li>
+<li>Kanavel Table</li>
+<li>Vestibular Board</li>
+</ul>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<div class="section-title">
+<h2>Alur Layanan ABK</h2>
+</div>
+
+<div class="timeline">
+
+<div class="step"><div class="number">1</div>Pendaftaran</div>
+<div class="step"><div class="number">2</div>Identifikasi</div>
+<div class="step"><div class="number">3</div>Asesmen</div>
+<div class="step"><div class="number">4</div>Profil ABK</div>
+<div class="step"><div class="number">5</div>Program Pembelajaran</div>
+<div class="step"><div class="number">6</div>Evaluasi</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<div class="section-title">
+<h2>Testimoni</h2>
+</div>
+
+<div class="testimonial">
+
+<p>
+"Sekolah ini memberikan layanan yang sangat baik bagi anak kami.
+Lingkungan belajar yang ramah membantu perkembangan akademik,
+sosial, dan kemandirian anak."
+</p>
+
+<br>
+
+<strong>— Orang Tua Peserta Didik</strong>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="kontak" class="contact">
+
+<div class="container contact-box">
+
+<h2>Hubungi Kami</h2>
+
+<br>
+
+<p>📍 Alamat Sekolah</p>
+<p>📞 08xxxxxxxxxx</p>
+<p>📧 sekolahinklusi@email.com</p>
+<p>🌐 www.sekolahinklusi.sch.id</p>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 Sekolah Inklusi Indonesia | Pendidikan Untuk Semua
+</footer>
+
+</body>
+</html>
